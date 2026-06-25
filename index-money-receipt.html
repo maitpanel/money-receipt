@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Receipt Generator - Maitpanel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #1a3e50;
+      --accent: #00b8e8;
+      --gold: #ffc107;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container-form {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .header p {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 10px;
+    }
+
+    .form-section {
+      padding: 40px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e8f0f5;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      color: #333;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0,184,232,0.1);
+      background: #f0fafb;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-row-full {
+      grid-column: 1 / -1;
+    }
+
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox-item input[type="radio"] {
+      width: auto;
+      padding: 0;
+      border: none;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-item label {
+      margin: 0;
+      text-transform: none;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .hidden-field {
+      display: none;
+    }
+
+    .payment-method-fields {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .payment-method-fields.show {
+      display: block;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 2px solid #e8f0f5;
+    }
+
+    .btn-generate {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff;
+      padding: 14px 40px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 5px 20px rgba(0,184,232,0.3);
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,184,232,0.4);
+    }
+
+    .btn-reset {
+      background: #f0f0f0;
+      color: var(--primary);
+      padding: 14px 40px;
+      border: 2px solid var(--primary);
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-reset:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 20px;
+      text-align: center;
+      color: #999;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .checkbox-group {
+        grid-template-columns: 1fr;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .header h1 {
+        font-size: 1.8rem;
+      }
+
+      .form-section {
+        padding: 20px;
+      }
+    }
+
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid var(--accent);
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      color: #1565c0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container-form">
+    <!-- Header -->
+    <div class="header">
+      <h1>💰 Money Receipt Generator</h1>
+      <p>Maitpanel - Professional PDF Money Receipt</p>
+    </div>
+
+    <!-- Form -->
+    <form method="POST" action="money.php" class="form-section" id="receiptForm">
+      
+      <div class="info-box">
+        <i class="fas fa-info-circle"></i> সমস্ত ফিল্ড পূরণ করুন এবং "Generate PDF" বাটনে ক্লিক করুন। দুটি কপি (Giver & Taker) সহ PDF তৈরি হবে।
+      </div>
+
+      <!-- Section 1: Payer Information -->
+      <div class="section-title">
+        <i class="fas fa-user-tie"></i> প্রদানকারী তথ্য
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fromName">প্রদানকারীর নাম *</label>
+          <input type="text" id="fromName" name="fromName" placeholder="যে ব্যক্তি টাকা প্রদান করছে" required>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">টাকার পরিমাণ *</label>
+          <input type="number" id="amount" name="amount" placeholder="শুধুমাত্র সংখ্যা" required min="0">
+        </div>
+      </div>
+
+      <!-- Section 2: Purpose -->
+      <div class="section-title">
+        <i class="fas fa-file-invoice-dollar"></i> উদ্দেশ্য ও চালান
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="purpose">উদ্দেশ্য *</label>
+          <input type="text" id="purpose" name="purpose" placeholder="টাকা প্রদানের কারণ (যেমন: ওয়েবসাইট ডিজাইন, সার্ভিস চার্জ)" required>
+        </div>
+
+        <div class="form-group">
+          <label for="invoiceNo">চালান নম্বর</label>
+          <input type="text" id="invoiceNo" name="invoiceNo" placeholder="চালান নম্বর (ঐচ্ছিক)">
+        </div>
+      </div>
+
+      <!-- Section 3: Payment Method -->
+      <div class="section-title">
+        <i class="fas fa-credit-card"></i> পেমেন্ট পদ্ধতি
+      </div>
+
+      <div class="form-group">
+        <label>পেমেন্ট পদ্ধতি নির্বাচন করুন *</label>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="radio" id="cash" name="paymentMethod" value="Cash" checked onchange="togglePaymentFields()">
+            <label for="cash">নগদ অর্থ</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="radio" id="cheque" name="paymentMethod" value="Cheque" onchange="togglePaymentFields()">
+            <label for="cheque">চেক</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="radio" id="dd" name="paymentMethod" value="DD" onchange="togglePaymentFields()">
+            <label for="dd">ড্রাফট</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="radio" id="transfer" name="paymentMethod" value="Bank Transfer" onchange="togglePaymentFields()">
+            <label for="transfer">ব্যাংক ট্রান্সফার</label>
+          </div>
+        </div>
+
+        <div id="paymentFields" class="payment-method-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="chequeNo">চেক/DD নম্বর</label>
+              <input type="text" id="chequeNo" name="chequeNo" placeholder="চেক বা ড্রাফট নম্বর">
+            </div>
+            <div class="form-group">
+              <label for="bankName">ব্যাংকের নাম</label>
+              <input type="text" id="bankName" name="bankName" placeholder="ব্যাংকের নাম">
+            </div>
+          </div>
+
+          <div class="form-group form-row-full">
+            <label for="bankBranch">শাখার নাম</label>
+            <input type="text" id="bankBranch" name="bankBranch" placeholder="শাখার নাম">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Payment Type -->
+      <div class="section-title">
+        <i class="fas fa-check-circle"></i> পেমেন্ট প্রকার
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="radio" id="fullPay" name="paymentType" value="Full payment" checked>
+            <label for="fullPay">সম্পূর্ণ পেমেন্ট</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="radio" id="partialPay" name="paymentType" value="Partial payment">
+            <label for="partialPay">আংশিক পেমেন্ট</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="radio" id="advancePay" name="paymentType" value="Advance payment">
+            <label for="advancePay">অগ্রিম পেমেন্ট</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="radio" id="afterDeliv" name="paymentType" value="Payment after delivery">
+            <label for="afterDeliv">ডেলিভারির পর</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Additional Info -->
+      <div class="section-title">
+        <i class="fas fa-clipboard"></i> অতিরিক্ত তথ্য
+      </div>
+
+      <div class="form-group">
+        <label for="date">তারিখ *</label>
+        <input type="date" id="date" name="date" required value="">
+      </div>
+
+      <div class="form-group">
+        <label for="comments">মন্তব্য / নোট</label>
+        <textarea id="comments" name="comments" placeholder="যদি কোনো অতিরিক্ত তথ্য থাকে তাহলে লিখুন" rows="4"></textarea>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-group">
+        <button type="submit" class="btn-generate">
+          <i class="fas fa-file-pdf"></i> PDF তৈরি করুন
+        </button>
+        <button type="reset" class="btn-reset">
+          <i class="fas fa-redo"></i> ফর্ম সাফ করুন
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>&copy; 2026 Maitpanel. সমস্ত অধিকার সংরক্ষিত। | Professional Web Development & Digital Solutions</p>
+    </div>
+
+  </div>
+
+  <script>
+    // Set today's date as default
+    document.getElementById('date').valueAsDate = new Date();
+
+    // Toggle payment method fields
+    function togglePaymentFields() {
+      const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const fields = document.getElementById('paymentFields');
+      
+      if (method === 'Cash') {
+        fields.classList.remove('show');
+      } else {
+        fields.classList.add('show');
+      }
+    }
+
+    // Form validation
+    document.getElementById('receiptForm').addEventListener('submit', function(e) {
+      const fromName = document.getElementById('fromName').value.trim();
+      const amount = document.getElementById('amount').value;
+      const purpose = document.getElementById('purpose').value.trim();
+
+      if (!fromName || !amount || !purpose) {
+        e.preventDefault();
+        alert('দয়া করে সমস্ত প্রয়োজনীয় ফিল্ড পূরণ করুন! (*)');
+      }
+    });
+  </script>
+
+</body>
+</html>
